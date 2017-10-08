@@ -1,12 +1,12 @@
 Welcome to the astro-traj review wiki!
 
-- [Introduction](#Introduction)
-- [Technique](#Technique)
-  - [Sampling](#Sampling)
-  - [Supernova](#Supernova)
-  - [Checking Supernova Flags](#Checking-Supernova-Flags)
-  - [Evolving System](#Evolving-System)
-  - [Checking Offset](#Checking-Offset)
+- [Introduction](#introduction)
+- [Technique](#technique)
+  - [Sampling](#sampling)
+  - [Supernova](#supernova)
+  - [Checking Supernova Flags](#checking-supernova-flags)
+  - [Evolving System](#evolving-system)
+  - [Checking Offset](#checking-offset)
 
 # Introduction
 # Technique
