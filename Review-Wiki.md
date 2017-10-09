@@ -134,6 +134,7 @@ R_dist = samp.sample_R(PDFR, Nsys)
 
 ### Mass of Pre Supernova Helium Star
 
+Utilizing equation and results from [Beniamini](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7)
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Mhe)
 
 ```python
