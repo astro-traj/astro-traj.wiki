@@ -12,17 +12,22 @@ Welcome to the astro-traj review wiki!
     - [Supernova Kick Velocity](#supernova-kick-velocity)
 
   - [Supernova](#supernova)
-  - [Checking Supernova Flags](#checking-supernova-flags)
+    - [System Resulting from Supernova of Helium Star](#system-resulting-from-supernova-of-helium-star)
+    - [Checking Supernova Flags](#checking-supernova-flags)
   - [Evolving System](#evolving-system)
+    - [Time to Merger Peters 1964](#time-to-merger-peters-1964)
+    - [Distance of Binary From Center](#distance-of-binary-from-center)
   - [Checking Offset](#checking-offset)
 
 # Introduction
-The progenitor code executes the following logic. Initialize a galaxy with the certain properties
+The progenitor code executes the following logic. First, Initialize a galaxy with the certain properties. Currently, the galaxy model implemented is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW)
+
 ```
 gal=Hernquist_NFW(Galaxy['Mspiral'], Galaxy['Mbulge'], Galaxy['Mhalo'], Galaxy['R_eff'], h, rcut=100)
-    samp=Sample(gal)
+samp=Sample(gal)
 ```
-Sampling over a large set of initial conditions (Mass of pre supernova helium star, the kick velocity of the  supernova, etc) and evolve the system in order to see if it  results in a merger and the appropriate off-set from the center of the galaxy within some reasonable time (<14 Giga years)
+
+Sampling over a large set of initial conditions (Mass of pre supernova helium star, the kick velocity of the  supernova, pre supernova semi major axis, initial distance from center of galaxy), create a binary system and evolve the system in order to see if it results in a.) a merger within some reasonable time (<14 Giga years) and b.) the appropriate off-set from the center of the galaxy. In the following sections, we dive into the code used to accomplish this.
 
 # Technique
 ## Sampling
@@ -97,6 +102,7 @@ which calls a modified version of the Hernquist PDF: [Code Documentation](https:
     # (kpc)
 
 ### Mass of Pre Supernova Helium Star
+
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Mhe)
     PDFMhe = samp.initialize_Mhe(0.6)
     ECSPDFMhe = samp.initialize_Mhe(0.1)
@@ -108,10 +114,41 @@ which calls a modified version of the Hernquist PDF: [Code Documentation](https:
     ECS,CCS = samp.initialize_Vkick()
 
 ### Supernova Kick Velocity
+
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Vkick)
     Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys,ECSPDF=ECS,CCSPDF=CCS,Mhe=Mhe_dist)
 
 ## Supernova
-## Checking Supernova Flags
+
+### System Resulting from Supernova of Helium Star
+
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN)
+We utilize [Kalogera 1996](http://iopscience.iop.org/article/10.1086/177974/meta) From the documnetation,
+`We use Eq 1, 3, 4, and 34: giving Vr, Apost, epost, and (Vsx,Vsy,Vsz) respectively Also see Fig 1 in that paper for coordinate system`
+A line by line review has ensured this is the case.
+
+### Checking For SN Survival
+
+According the documentation:
+
+[Willems et al 2002](http://iopscience.iop.org/article/10.1086/429557/meta): We use eq 21, 22, 23, 24, 25, 26 for checks of SN survival
+
+A line by line check of the code has demonstrated this was done correctly.
+
 ## Evolving System
+
+After making sure that the system is successfully created, the binary is check for a reasonable merger time and also give some nominal XYZ direction and it is determined how long and where the system is at merger.
+
+### Time to Merger Peters 1964
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setTmerge)
+
+### Distance of Binary From Center
+
+First, you randomly select from initial XYZ direction.
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setXYZ_0)
+Then based on Tmerge you solve an ODE and evolve XYZ until merger.
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.doMotion)
+
 ## Checking Offset
+
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
