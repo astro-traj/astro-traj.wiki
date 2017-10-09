@@ -20,9 +20,10 @@ Welcome to the astro-traj review wiki!
   - [Checking Offset](#checking-offset)
 
 # Introduction
+
 The progenitor code executes the following logic. First, Initialize a galaxy with the certain properties. Currently, the galaxy model implemented is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW)
 
-```
+```python
 gal=Hernquist_NFW(Galaxy['Mspiral'], Galaxy['Mbulge'], Galaxy['Mhalo'], Galaxy['R_eff'], h, rcut=100)
 samp=Sample(gal)
 ```
@@ -72,51 +73,96 @@ First sampling over a number of parameters is done. Those parameters is the comp
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_masses)
 The available methods for sampling are 'gaussian', 'mean', 'median', or 'posterior'
-    Mcomp_dist, Mns_dist = samp.sample_masses(samples, method=args.Ms, size=Nsys)
-    # (Msun)
+
+```python
+Mcomp_dist, Mns_dist = samp.sample_masses(samples, method=args.Ms, size=Nsys)
+# (Msun)
+```
+The posterior method is used by default. This simply means that we draw samples directly from
+Gravitational Wave parameter estimation pdf of the source frame masses of the post supernova binary system
+
+```python
+m1 = samples['m1_source'][np.random.randint(0,len(samples['m1_source']),size)]
+m2 = samples['m2_source'][np.random.randint(0,len(samples['m2_source']),size)]
+```
 
 ### Distance
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_distance)
+
+```python
     d_dist = samp.sample_distance(samples, method=args.distance, size=Nsys)
     # (Mpc)
+```
+
+The default method is median (i.e. the median value from the Gravitational Wave parameter estimation pdf of distance.
+
+```python
+d = np.ones(size)*np.median(samples['distance'])
+```
 
 ### Pre Supernova Semi Major Axis
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Apre)
-    Apre_dist = samp.sample_Apre(Amin=0.1, Amax=10.0, method=args.Apre, size=Nsys)
-    # (Rsun)
+
+```python
+Apre_dist = samp.sample_Apre(Amin=0.1, Amax=10.0, method=args.Apre, size=Nsys)
+# (Rsun)
+```
 
 ### Pre Supernova eccentricity
-[Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_epre)
-    epre_dist = samp.sample_epre(method=args.epre, size=Nsys)
-    # (dimensionless)
+The pre supernova eccentricity is assumed to be zero. [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_epre)
+
+```python
+epre_dist = samp.sample_epre(method=args.epre, size=Nsys)
+# (dimensionless)
+```
 
 ### Initialize Off Set From Center
-[Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_R)
 
-    PDFR = samp.initialize_R()
+First we initialize [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_R) a custom created [Hernquist PDF](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_R) we can sample from
 
-which calls a modified version of the Hernquist PDF: [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Hernquist_pdf)
+```python
+PDFR = samp.initialize_R()
+```
 
-[Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_R)
-    R_dist = samp.sample_R(PDFR, Nsys)
-    # (kpc)
+We then sample from this distribution
+
+
+```python
+R_dist = samp.sample_R(PDFR, Nsys)
+# (kpc)
+```
 
 ### Mass of Pre Supernova Helium Star
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Mhe)
+
+```python
     PDFMhe = samp.initialize_Mhe(0.6)
     ECSPDFMhe = samp.initialize_Mhe(0.1)
     CCSPDFMhe = samp.initialize_Mhe(1.0)
+```
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Mhe)
+```python
     Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys,PDF=PDFMhe,ECSPDF=ECSPDFMhe,CCSPDF=CCSPDFMhe)
     # (Msun)
-    ECS,CCS = samp.initialize_Vkick()
+```
+
+
 
 ### Supernova Kick Velocity
 
+Initialize:
+
+```python
+ECS,CCS = samp.initialize_Vkick()
+```
+
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Vkick)
+
+```python
     Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys,ECSPDF=ECS,CCSPDF=CCS,Mhe=Mhe_dist)
+```
 
 ## Supernova
 
