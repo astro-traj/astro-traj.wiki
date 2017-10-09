@@ -187,6 +187,7 @@ After making sure that the system is successfully created, the binary is check f
 
 ### Time to Merger Peters 1964
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setTmerge)
+Checked against [Peters 1964](https://doi.org/10.1103/PhysRev.136.B1224)
 
 ### Distance of Binary From Center
 
