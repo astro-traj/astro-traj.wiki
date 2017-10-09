@@ -35,17 +35,19 @@ Sampling over a large set of initial conditions (Mass of pre supernova helium st
 First sampling over a number of parameters is done. Those parameters is the component mass and mass of the neutron star, the mass of the pre supernova helium star the mass of the galaxy the distance The section of the code that is reviewed in this section is as follows:
 
 ```python
+    Nsys=args.trials
     dEfrac = 0.0
 
     # Initialize random draws for some parameters based on number of trials
     print "\nSampling binary parameters..."
-    
+
     Mcomp_dist, Mns_dist = samp.sample_masses(samples, method=args.Ms, size=Nsys)
     # (Msun)
 
     d_dist = samp.sample_distance(samples, method=args.distance, size=Nsys)
     # (Mpc)
 
+ 
     Apre_dist = samp.sample_Apre(Amin=0.1, Amax=10.0, method=args.Apre, size=Nsys)
     # (Rsun)
 
@@ -56,17 +58,16 @@ First sampling over a number of parameters is done. Those parameters is the comp
 
     R_dist = samp.sample_R(PDFR, Nsys)
     # (kpc)
-    
+   
     PDFMhe = samp.initialize_Mhe(0.6)
     ECSPDFMhe = samp.initialize_Mhe(0.1)
     CCSPDFMhe = samp.initialize_Mhe(1.0)
-
-    Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys,PDF=PDFMhe,ECSPDF=ECSPDFMhe,CCSPDF=CCSPDFMhe)
+    dumrand = np.random.uniform(0,1,size=Nsys)
+    Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys, PDF=PDFMhe, ECSPDF=ECSPDFMhe, CCSPDF=CCSPDFMhe, irand=dumrand)
     # (Msun)
     ECS,CCS = samp.initialize_Vkick()
 
-    Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys,ECSPDF=ECS,CCSPDF=CCS,Mhe=Mhe_dist)
-# (km/s)
+    Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys, ECSPDF=ECS, CCSPDF=CCS, Mhe=Mhe_dist, irand=dumrand)
 ```
 
 ### Component Star Mass and Mass of the Neutron Star
@@ -145,7 +146,7 @@ Utilizing equation and results from [Beniamini](https://arxiv.org/pdf/1510.03111
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Mhe)
 ```python
-    Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys,PDF=PDFMhe,ECSPDF=ECSPDFMhe,CCSPDF=CCSPDFMhe)
+    Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys, PDF=PDFMhe, ECSPDF=ECSPDFMhe, CCSPDF=CCSPDFMhe, irand=dumrand)
     # (Msun)
 ```
 
@@ -155,6 +156,8 @@ Utilizing equation and results from [Beniamini](https://arxiv.org/pdf/1510.03111
 
 Initialize:
 
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Vkick)
+
 ```python
 ECS,CCS = samp.initialize_Vkick()
 ```
@@ -162,7 +165,7 @@ ECS,CCS = samp.initialize_Vkick()
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.sample_Vkick)
 
 ```python
-    Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys,ECSPDF=ECS,CCSPDF=CCS,Mhe=Mhe_dist)
+    Vkick_dist = samp.sample_Vkick(method=args.Vkick, size=Nsys, ECSPDF=ECS, CCSPDF=CCS, Mhe=Mhe_dist, irand=dumrand)
 ```
 
 ## Supernova
