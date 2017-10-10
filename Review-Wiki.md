@@ -146,7 +146,7 @@ R_dist = samp.sample_R(PDFR, Nsys)
 
 ### Mass of Pre Supernova Helium Star
 
-There are 3 available methods used: 'uniform', 'powerlaw' and ['beniamini2]([Beniamini](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7). Beniamini2 draws from two distribution low eccentircity (ECS) and high eccentricity (CCSN) Helium Star and Kick Velocity Distributions. It does so ina  60 40 split which is motivated by the number of such systems we observe in the Milky Way (6 and 4) which is shown in [Figure 2](https://arxiv.org/pdf/1510.03111.pdf#figure.2)
+There are 3 available methods used: ‘maxwellian’, ‘uniform’, and ['beniamini2'](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7). Beniamini2 draws from two distributions corresponding to low eccentricity (ECS) and high eccentricity (CCSN) for the pre supernova Helium Star and Kick Velocity Distributions. It does so in a  60 40 split which is motivated by the number of such systems we observe in the Milky Way (6 and 4) which is shown in [Figure 2](https://arxiv.org/pdf/1510.03111.pdf#figure.2). The initialized values for the distribution are motivated form the paper were the deltaM_0 and Vkick_0 for ECS that corresponded to the maximum likelihood where 0.1 and 5.0, respectively, and the deltaM_0 and Vkick_0 for ECS that corresponded to the maximum likelihood for the CCSN were 1.0 and 158.0 respectively.
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Mhe)
 
@@ -163,6 +163,9 @@ There are 3 available methods used: 'uniform', 'powerlaw' and ['beniamini2]([Ben
 ```
 
 ### Supernova Kick Velocity
+
+
+There are 3 available methods used: ‘maxwellian’, ‘uniform’, and ['beniamini2'](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7). Beniamini2 draws from two distributions corresponding to low eccentricity (ECS) and high eccentricity (CCSN) for the pre supernova Helium Star and Kick Velocity Distributions. It does so in a  60 40 split which is motivated by the number of such systems we observe in the Milky Way (6 and 4) which is shown in [Figure 2](https://arxiv.org/pdf/1510.03111.pdf#figure.2). The initialized values for the distribution are motivated form the paper were the deltaM_0 and Vkick_0 for ECS that corresponded to the maximum likelihood where 0.1 and 5.0, respectively, and the deltaM_0 and Vkick_0 for ECS that corresponded to the maximum likelihood for the CCSN were 1.0 and 158.0 respectively.
 
 Initialize:
 
