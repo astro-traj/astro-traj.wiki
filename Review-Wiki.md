@@ -227,6 +227,8 @@ From Reviewer Carl Haster
 
 ## Check that conservation of energy is obeyed
 
+For each evolved binary the  fractional difference in total energy between its initial and final state is computed. This is recorded both as a system flag (output in the final data), if the deltaE is greater than the default 1e-3, as well as the maximum energy_diff for the entire binary population is printed out.
+
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.energy_check)
 
 ## Checking Offset
@@ -309,5 +311,5 @@ In addition, we check this toy sampling for a discrete set of realization of Mhs
 
 # Backward Modeling
 
-Backward modeling would be to say let us strt with a system of known quanity (i.e. observed offset and some T merge) and see if we can work backwards and retrieve our initial conditions.
+Backward modeling would be to say let us start with a system of known quantity (i.e. observed offset and some T merge) and see if we can work backwards and retrieve our initial conditions.
 The assumptions made in the type of systems and the modeling of the velocity of the binary (F=ma), are simple enough that checks in the forward modeling such as conservation of energy are enough to ensure the sanity of the code.
