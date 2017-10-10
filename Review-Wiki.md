@@ -18,11 +18,31 @@ Welcome to the astro-traj review wiki!
     - [Time to Merger Peters 1964](#time-to-merger-peters-1964)
     - [Distance of Binary From Center](#distance-of-binary-from-center)
   - [Checking Offset](#checking-offset)
-- [Exploring Naive Systems](#system-flag)
+- [Exploring Seemingly Optimal SN Kick Velocities](#exploring-seemingly-optimal-sn-kick-velocities)
 
 # Introduction
 
-The progenitor code executes the following logic. First, Initialize a galaxy with the certain properties. Currently, the galaxy model implemented is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW)
+The scenario this code attempts to address is the following. Say you observed a binary system in a galaxy that was a certain off-set from the center of that galaxy. You also have information about the masses of the system you observed. What, if anything, can you say about some of the properties of the system, such as pre-supernova semi major axis, supernova kick, etc, that create that system.
+
+In order to accomplish this, one would need to load in properties of the galaxy in which this system was created. For example this includes information such as:
+
+'Mspiral' # mass of the spiral (Msun) # NOTE: this information is not available, for now set to 0
+'Mbulge' # Mstellar from 2MASS (Msun)
+'Mhalo'  # Mhalo from 2MASS (Msun)
+'D1':    # major axis from 2MASS (arcmin)
+'D2':    # minor axis from 2MASS (arcmin)
+
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.constr_dict.html#astro_traj.constr_dict.galaxy)
+
+    >>> Galaxy = constr_dict.galaxy(galaxy_name, samples, r_eff, offset, h)
+
+This is done using galaxy(). In addition to creating a dictionary of galaxy properities, we must assume a Galaxy model for this galaxy. The current model that is implemented and works is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW):
+
+    >>> gal=Hernquist_NFW(Galaxy['Mspiral'], Galaxy['Mbulge'], Galaxy['Mhalo'], Galaxy['R_eff'], h, rcut=100)
+
+Once, the galaxy and galaxy model is selected it is now time to sample over a large set of initial conditions of the system that you observed. These initial conditions include, the mass of pre supernova helium star, the kick velocity of the supernova, the pre supernova semi major axis, initial distance from center of galaxy. After creating these intiail conditions we evolve the system to see if a.) there is a merger within some reasonable time (<14 Giga years) and b.) it merged at the appropriate off-set (with some error) from the center of the galaxy. In the following sections, we dive into the code used to accomplish this.
+
+The progenitor code executes the following logic. First, initialize a galaxy with the certain properties. Currently, the galaxy model implemented is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW)
 
 ```python
 gal=Hernquist_NFW(Galaxy['Mspiral'], Galaxy['Mbulge'], Galaxy['Mhalo'], Galaxy['R_eff'], h, rcut=100)
@@ -205,7 +225,7 @@ Finally, You have a location for where in the galaxy your system merged. It is i
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
 
 
-# Exploring Naive Systems
+# Exploring Seemingly Optimal SN Kick Velocities
 
 Two special case runs include setting `--system-flag = 'tangential'` or `--system-flag = 'radial_simple'`.
 
