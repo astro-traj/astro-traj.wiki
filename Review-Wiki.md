@@ -128,7 +128,6 @@ PDFR = samp.initialize_R()
 
 We then sample from this distribution
 
-
 ```python
 R_dist = samp.sample_R(PDFR, Nsys)
 # (kpc)
@@ -172,7 +171,7 @@ ECS,CCS = samp.initialize_Vkick()
 ### System Resulting from Supernova of Helium Star
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN)
-We utilize [Kalogera 1996](http://iopscience.iop.org/article/10.1086/177974/meta) From the documnetation,
+We utilize [Kalogera 1996](http://iopscience.iop.org/article/10.1086/177974/meta) From the documentation,
 `We use Eq 1, 3, 4, and 34: giving Vr, Apost, epost, and (Vsx,Vsy,Vsz) respectively Also see Fig 1 in that paper for coordinate system`
 A line by line review has ensured this is the case.
 
@@ -220,7 +219,7 @@ if self.sys_flag == 'tangential' or self.sys_flag== 'tangential2':
     vsys = [V_sys*Vp_rot[0]/Vp_rot_tot,V_sys*Vp_rot[1]/Vp_rot_tot,V_sys*Vp_rot[2]/Vp_rot_tot]
 ```
 
-And in the SN kick the kick vector is set as follows:
+And in the SN kick calcualted here: [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN), the kick vector is set as follows:
 ```python
 if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys_flag == 'radial_simple2' or self.sys_flag == 'tangential2':
     Vkx,Vky,Vkz=0,-Vkick,0
