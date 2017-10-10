@@ -17,6 +17,7 @@ Welcome to the astro-traj review wiki!
   - [Evolving System](#evolving-system)
     - [Time to Merger Peters 1964](#time-to-merger-peters-1964)
     - [Distance of Binary From Center](#distance-of-binary-from-center)
+    - [Check that conservation of energy is obeyed](#check-that-conservation-of-energy-is-obeyed)
   - [Checking Offset](#checking-offset)
 - [Exploring Seemingly Optimal SN Kick Velocities](#exploring-seemingly-optimal-sn-kick-velocities)
 - [Backward Modeling](#backward-modeling)
@@ -223,6 +224,10 @@ From Reviewer Carl Haster
 [9/25/17, 6:57:16 PM] Carl-Johan Haster: Since ‘mv2/r = -grad_r(U)’ is used to get v
 [9/25/17, 7:02:00 PM] Carl-Johan Haster: I’ve checked https://astro-traj.github.io/_modules/astro_traj/system.html#System.setVxyz_0, and the code is doing what it says in its description
 ```
+
+## Check that conservation of energy is obeyed
+
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.energy_check)
 
 ## Checking Offset
 Finally, You have a location for where in the galaxy your system merged. It is in XYZ so project onto XY plane and check if it matches to the observed off set (with some uncertainty in that offset accounted for)
