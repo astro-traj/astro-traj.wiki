@@ -18,7 +18,7 @@ Welcome to the astro-traj review wiki!
     - [Time to Merger Peters 1964](#time-to-merger-peters-1964)
     - [Distance of Binary From Center](#distance-of-binary-from-center)
   - [Checking Offset](#checking-offset)
-- [System Flag](#system-flag)
+- [Exploring Naive Systems](#system-flag)
 
 # Introduction
 
@@ -205,18 +205,56 @@ Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
 
 
-# System Flag
+# Exploring Naive Systems
 
 Two special case runs include setting `--system-flag = 'tangential'` or `--system-flag = 'radial_simple'`.
 
-These special realizations of the code ask the question "Let us imagine the most naive seemingly optimal kick velocity direction of the SN that would result in getting us from some initial galactic offset that is smaller then the observed offset to the observed offset. This is the "radial_simple" case. Conversely, let us imagine the most naive seemingly un-optimal way to get from some initial galactic offset that is smaller then the observed offset to the observer offset." Do not take into account the evolution of the speed of the galaxy and a number of other potential factors. So, we simply do a special toy sampling in kick velocity (uniform 0 to 1000), and initial offset from enter of the galaxy (uniform from 0.001 to observed offset). For a discrete set of realization of Mhs, Mhe, Mcomp and Apre. The kick
+These special realizations of the code ask the following questions: "Let us imagine the most seemingly optimal kick velocity direction of the SN that would result in getting us from some initial galactic offset that is smaller than the observed offset to the observed offset. This is the "radial_simple" case and it means that all of the kick velocity is "straight out" in the x direction. Conversely, let us imagine the most seemingly unoptimal way to get from some initial galactic offset that is smaller than the observed offset to the observed offset. This is the tangential case, which means all of velocity is perpendicular to the orbit." How would one explore the results from such systems? 
 
-This effects the code in the following ways:
+We simply do a special toy sampling in kick velocity (uniform 0 to 1000), and initial offset from center of the galaxy (uniform from 0.001 to observed offset).
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151)
 
-If the we assume a tangential system, this will effect the way we select the [initial velocity](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
+```
+if args.sys_flag=='radial_simple' or args.sys_flag=='tangential' or args.sys_flag=='radial_simple2' or args.sys_flag=='tangential2':
 
+    R_dist = np.linspace(0.001,Galaxy['offset'],10)
+    Vkick_dist=np.linspace(0,1000,100)
+    RV=np.array([[rr,vv] for rr in R_dist for vv in Vkick_dist]).transpose()
+    R_dist=RV[0]
+    Vkick_dist=RV[1]
+```
+
+Obviously, these assumptions will impact what initial Vsys and Vx is assumed. For radial X0 is initial offset and vX0 is Vsys. [Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L202)
+
+```python
+        if T.sys_flag=='radial_simple' or T.sys_flag=='radial_simple2':
+            if R>Galaxy['offset']:continue
+            T.SN()
+            T.flag=9
+            T.X0,T.Y0,T.Z0=T.R,0.,0.
+            T.Vx0,T.Vy0,T.Vz0 = T.V_sys,0.,0.
+            T.Tmerge = 0.1*u.Gyr.to(u.s)
+            T.doMotion()
+```
+
+For tangential, X.Y.Z and Vz,Vy,Vz are calculated as normal 
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182)
+```
+        if T.sys_flag=='tangential' or T.sys_flag=='tangential2':
+            if R>Galaxy['offset']:continue
+            T.SN()
+            T.setXYZ_0()
+            T.setVxyz_0()
+            T.flag=9
+            T.Tmerge = 0.1*u.Gyr.to(u.s)
+            T.doMotion()
+```
+but Vsys is
 [Code](https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L299)
 ```python
+#Rotate by omega while keeping perpendicular to R
+Vp_rot = (Vp*np.cos(omega)) + (np.cross(k,Vp)*np.sin(omega))
+Vp_rot_tot = np.sqrt((Vp[0]**2)+(Vp[1]**2)+(Vp[2]**2))
 if self.sys_flag == 'tangential' or self.sys_flag== 'tangential2':
     vsys = [V_sys*Vp_rot[0]/Vp_rot_tot,V_sys*Vp_rot[1]/Vp_rot_tot,V_sys*Vp_rot[2]/Vp_rot_tot]
 ```
@@ -229,71 +267,13 @@ if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys
     Vkx,Vky,Vkz=0,-Vkick,0
 ```
 
-In LIGOTraj, this effects the code in the following way
-
-[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151)
-```
-    if args.sys_flag=='radial_simple' or args.sys_flag=='tangential' or args.sys_flag=='radial_simple2' or args.sys_flag=='tangential2':
-
-        R_dist = np.linspace(0.001,Galaxy['offset'],10)
-        Vkick_dist=np.linspace(0,1000,100)
-        RV=np.array([[rr,vv] for rr in R_dist for vv in Vkick_dist]).transpose()
-        R_dist=RV[0]
-        Vkick_dist=RV[1]
-```
-
+In addition, we check this toy sampling for a discrete set of realization of Mhs, Mhe, Mcomp and Apre.
 [Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L168)
 
-```
+```python
         if args.sys_flag=='tangential' or args.sys_flag=='radial_simple':
             Mns = 1.097
             Mcomp = 1.713
             Mhe = 4.5
             Apre = 2.0
-```
-[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182)
-```
-
-        if T.sys_flag=='tangential' or T.sys_flag=='tangential2':
-            if R>Galaxy['offset']:continue
-            T.SN()
-            T.setXYZ_0()
-            T.setVxyz_0()
-            T.flag=9
-            T.Tmerge = 0.1*u.Gyr.to(u.s)
-            T.doMotion()
-            for i in range(len(T.X)):
-                TrueOffset = np.sqrt((T.X[i]**2)+(T.Y[i]**2)+(T.Z[i]**2))
-                if TrueOffset > Galaxy['offset']*u.kpc.to(u.m):
-                    T.Tmerge = T.t[i]
-                    T.Rmerge = T.X[i]
-                    outdata = T.write_data()
-                    f = open(args.outfile+'.dat', 'a')
-                    f.write(str(outdata)[1:-1]+'\n')
-                    f.close()
-                    break
-            continue
-```
-[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L202)
-```
-        if T.sys_flag=='radial_simple' or T.sys_flag=='radial_simple2':
-            if R>Galaxy['offset']:continue
-            T.SN()
-            T.flag=9
-            T.X0,T.Y0,T.Z0=T.R,0.,0.
-            T.Vx0,T.Vy0,T.Vz0 = T.V_sys,0.,0.
-            T.Tmerge = 0.1*u.Gyr.to(u.s)
-            T.doMotion()
-            for i in range(len(T.X)):
-                if T.X[i]>Galaxy['offset']*u.kpc.to(u.m):
-
-                    T.Tmerge = T.t[i]
-                    T.Rmerge = T.X[i]
-                    outdata = T.write_data()
-                    f = open(args.outfile+'.dat', 'a')
-                    f.write(str(outdata)[1:-1]+'\n')
-                    f.close()
-                    break
-
-            continue
 ```
