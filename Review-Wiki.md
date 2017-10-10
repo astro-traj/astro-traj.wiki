@@ -197,9 +197,91 @@ Checked against [Peters 1964](https://doi.org/10.1103/PhysRev.136.B1224)
 
 First, you randomly select from initial XYZ direction.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setXYZ_0)
+First, you randomly select the initial velocity.
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
 Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.doMotion)
 
 ## Checking Offset
 
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
+
+
+# System Flag
+
+Two special case runs include setting `--system-flag = 'tangential'` or `--system-flag = 'radial_simple'`.
+
+This effects the code in the following ways:
+
+Randomly selecting the initial velocity.
+[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
+
+```python
+if self.sys_flag == 'tangential' or self.sys_flag== 'tangential2':
+    vsys = [V_sys*Vp_rot[0]/Vp_rot_tot,V_sys*Vp_rot[1]/Vp_rot_tot,V_sys*Vp_rot[2]/Vp_rot_tot]
+```
+
+And in the SN kick the kick vector is set as follows:
+```python
+if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys_flag == 'radial_simple2' or self.sys_flag == 'tangential2':
+    Vkx,Vky,Vkz=0,-Vkick,0
+```
+
+In LIGOTraj, this effects the code in the following way
+
+```
+    if args.sys_flag=='radial_simple' or args.sys_flag=='tangential' or args.sys_flag=='radial_simple2' or args.sys_flag=='tangential2':
+
+        R_dist = np.linspace(0.001,Galaxy['offset'],10)
+        Vkick_dist=np.linspace(0,1000,100)
+        RV=np.array([[rr,vv] for rr in R_dist for vv in Vkick_dist]).transpose()
+        R_dist=RV[0]
+        Vkick_dist=RV[1]
+
+        if args.sys_flag=='tangential' or args.sys_flag=='radial_simple':
+            Mns = 1.097
+            Mcomp = 1.713
+            Mhe = 4.5
+            Apre = 2.0
+
+        if T.sys_flag=='tangential' or T.sys_flag=='tangential2':
+            if R>Galaxy['offset']:continue
+            T.SN()
+            T.setXYZ_0()
+            T.setVxyz_0()
+            T.flag=9
+            T.Tmerge = 0.1*u.Gyr.to(u.s)
+            T.doMotion()
+            for i in range(len(T.X)):
+                TrueOffset = np.sqrt((T.X[i]**2)+(T.Y[i]**2)+(T.Z[i]**2))
+                if TrueOffset > Galaxy['offset']*u.kpc.to(u.m):
+                    T.Tmerge = T.t[i]
+                    T.Rmerge = T.X[i]
+                    outdata = T.write_data()
+                    f = open(args.outfile+'.dat', 'a')
+                    f.write(str(outdata)[1:-1]+'\n')
+                    f.close()
+                    break
+            continue
+
+        if T.sys_flag=='radial_simple' or T.sys_flag=='radial_simple2':
+            if R>Galaxy['offset']:continue
+            T.SN()
+            T.flag=9
+            T.X0,T.Y0,T.Z0=T.R,0.,0.
+            T.Vx0,T.Vy0,T.Vz0 = T.V_sys,0.,0.
+            T.Tmerge = 0.1*u.Gyr.to(u.s)
+            T.doMotion()
+            for i in range(len(T.X)):
+                if T.X[i]>Galaxy['offset']*u.kpc.to(u.m):
+
+                    T.Tmerge = T.t[i]
+                    T.Rmerge = T.X[i]
+                    outdata = T.write_data()
+                    f = open(args.outfile+'.dat', 'a')
+                    f.write(str(outdata)[1:-1]+'\n')
+                    f.close()
+                    break
+
+            continue
+```
