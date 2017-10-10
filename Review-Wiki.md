@@ -209,7 +209,7 @@ Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 
 Two special case runs include setting `--system-flag = 'tangential'` or `--system-flag = 'radial_simple'`.
 
-These special realizations of the code ask the question "Let us imagine the kick velocity of the SN was the main driving force that got the system out to the observed off set from the center of the galaxy." Do not take into account the evolution of the speed of the galaxy and a number of other potential factors. So, we simply do a   special toy sampling in kick velocity (uniform 0 to 1000), and initial offset from enter of the galaxy (uniform from 0.001 to observed offset). For a discrete set of realization of Mhs, Mhe, Mcomp and Apre. The kick
+These special realizations of the code ask the question "Let us imagine the most naive seemingly optimal kick velocity direction of the SN that would result in getting us from some initial galactic offset that is smaller then the observed offset to the observed offset. This is the "radial_simple" case. Conversely, let us imagine the most naive seemingly un-optimal way to get from some initial galactic offset that is smaller then the observed offset to the observer offset." Do not take into account the evolution of the speed of the galaxy and a number of other potential factors. So, we simply do a special toy sampling in kick velocity (uniform 0 to 1000), and initial offset from enter of the galaxy (uniform from 0.001 to observed offset). For a discrete set of realization of Mhs, Mhe, Mcomp and Apre. The kick
 
 This effects the code in the following ways:
 
