@@ -309,6 +309,5 @@ In addition, we check this toy sampling for a discrete set of realization of Mhs
 
 # Backward Modeling
 
-Let us imagine we start with a binary that merges at the observed offset for a given
-
-can we recover Apre Mhe and Mns
+Backward modeling would be to say let us strt with a system of known quanity (i.e. observed offset and some T merge) and see if we can work backwards and retrieve our initial conditions.
+The assumptions made in the type of systems and the modeling of the velocity of the binary (F=ma), are simple enough that checks in the forward modeling such as conservation of energy are enough to ensure the sanity of the code.
