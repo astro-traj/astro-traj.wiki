@@ -209,19 +209,21 @@ Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 
 Two special case runs include setting `--system-flag = 'tangential'` or `--system-flag = 'radial_simple'`.
 
+These special realizations of the code ask the question "Let us imagine the kick velocity of the SN was the main driving force that got the system out to the observed off set from the center of the galaxy." Do not take into account the evolution of the speed of the galaxy and a number of other potential factors. So, we simply do a   special toy sampling in kick velocity (uniform 0 to 1000), and initial offset from enter of the galaxy (uniform from 0.001 to observed offset). For a discrete set of realization of Mhs, Mhe, Mcomp and Apre. The kick
+
 This effects the code in the following ways:
 
-Randomly selecting the initial velocity.
-[Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
+If the we assume a tangential system, this will effect the way we select the [initial velocity](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
 
-https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L299
+[Code](https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L299)
 ```python
 if self.sys_flag == 'tangential' or self.sys_flag== 'tangential2':
     vsys = [V_sys*Vp_rot[0]/Vp_rot_tot,V_sys*Vp_rot[1]/Vp_rot_tot,V_sys*Vp_rot[2]/Vp_rot_tot]
 ```
 
-And in the SN kick calcualted here: [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN), the kick vector is set as follows:
-https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L129
+And in the SN kick calculated here: [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN), the kick vector is set as follows:
+
+[Code](https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L129)
 ```python
 if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys_flag == 'radial_simple2' or self.sys_flag == 'tangential2':
     Vkx,Vky,Vkz=0,-Vkick,0
@@ -229,7 +231,7 @@ if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys
 
 In LIGOTraj, this effects the code in the following way
 
-https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151)
 ```
     if args.sys_flag=='radial_simple' or args.sys_flag=='tangential' or args.sys_flag=='radial_simple2' or args.sys_flag=='tangential2':
 
@@ -238,18 +240,18 @@ https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151
         RV=np.array([[rr,vv] for rr in R_dist for vv in Vkick_dist]).transpose()
         R_dist=RV[0]
         Vkick_dist=RV[1]
-
-```
-https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L168
 ```
 
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L168)
+
+```
         if args.sys_flag=='tangential' or args.sys_flag=='radial_simple':
             Mns = 1.097
             Mcomp = 1.713
             Mhe = 4.5
             Apre = 2.0
 ```
-https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182)
 ```
 
         if T.sys_flag=='tangential' or T.sys_flag=='tangential2':
@@ -271,7 +273,9 @@ https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182
                     f.close()
                     break
             continue
-
+```
+[Code](https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L202)
+```
         if T.sys_flag=='radial_simple' or T.sys_flag=='radial_simple2':
             if R>Galaxy['offset']:continue
             T.SN()
