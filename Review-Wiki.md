@@ -215,6 +215,14 @@ Second, you randomly select the initial velocity.
 Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.doMotion)
 
+From Reviewer Carl Haster
+
+```
+[9/25/17, 6:57:04 PM] Carl-Johan Haster: in here https://astro-traj.github.io/_modules/astro_traj/system.html#System.getVcirc, do the X,Y,Z coordinates come with the correct mass scaling (yes)
+[9/25/17, 6:57:16 PM] Carl-Johan Haster: Since ‘mv2/r = -grad_r(U)’ is used to get v
+[9/25/17, 7:02:00 PM] Carl-Johan Haster: I’ve checked https://astro-traj.github.io/_modules/astro_traj/system.html#System.setVxyz_0, and the code is doing what it says in its description
+```
+
 ## Checking Offset
 Finally, You have a location for where in the galaxy your system merged. It is in XYZ so project onto XY plane and check if it matches to the observed off set (with some uncertainty in that offset accounted for)
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
