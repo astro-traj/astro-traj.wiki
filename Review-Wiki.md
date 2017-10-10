@@ -214,12 +214,14 @@ This effects the code in the following ways:
 Randomly selecting the initial velocity.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
 
+https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L299
 ```python
 if self.sys_flag == 'tangential' or self.sys_flag== 'tangential2':
     vsys = [V_sys*Vp_rot[0]/Vp_rot_tot,V_sys*Vp_rot[1]/Vp_rot_tot,V_sys*Vp_rot[2]/Vp_rot_tot]
 ```
 
 And in the SN kick calcualted here: [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.SN), the kick vector is set as follows:
+https://github.com/astro-traj/astro-traj/blob/master/astro_traj/system.py#L129
 ```python
 if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys_flag == 'radial_simple2' or self.sys_flag == 'tangential2':
     Vkx,Vky,Vkz=0,-Vkick,0
@@ -227,6 +229,7 @@ if self.sys_flag == 'radial_simple' or self.sys_flag == 'tangential' or self.sys
 
 In LIGOTraj, this effects the code in the following way
 
+https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L151
 ```
     if args.sys_flag=='radial_simple' or args.sys_flag=='tangential' or args.sys_flag=='radial_simple2' or args.sys_flag=='tangential2':
 
@@ -236,11 +239,18 @@ In LIGOTraj, this effects the code in the following way
         R_dist=RV[0]
         Vkick_dist=RV[1]
 
+```
+https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L168
+```
+
         if args.sys_flag=='tangential' or args.sys_flag=='radial_simple':
             Mns = 1.097
             Mcomp = 1.713
             Mhe = 4.5
             Apre = 2.0
+```
+https://github.com/astro-traj/astro-traj/blob/master/bin/LIGOTraj#L182
+```
 
         if T.sys_flag=='tangential' or T.sys_flag=='tangential2':
             if R>Galaxy['offset']:continue
