@@ -146,7 +146,8 @@ R_dist = samp.sample_R(PDFR, Nsys)
 
 ### Mass of Pre Supernova Helium Star
 
-Utilizing equation and results from [Beniamini](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7)
+There are 3 available methods used: 'uniform', 'powerlaw' and ['beniamini2]([Beniamini](https://arxiv.org/pdf/1510.03111.pdf#equation.4.7). Beniamini2 draws from two distribution low eccentircity (ECS) and high eccentricity (CCSN) Helium Star and Kick Velocity Distributions. It does so ina  60 40 split which is motivated by the number of such systems we observe in the Milky Way (6 and 4) which is shown in [Figure 2](https://arxiv.org/pdf/1510.03111.pdf#figure.2)
+
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.sample.html#astro_traj.sample.Sample.initialize_Mhe)
 
 ```python
