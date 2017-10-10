@@ -195,13 +195,13 @@ Checked against [Peters 1964](https://doi.org/10.1103/PhysRev.136.B1224)
 
 First, you randomly select from initial XYZ direction.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setXYZ_0)
-First, you randomly select the initial velocity.
+Second, you randomly select the initial velocity.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.setVxyz_0)
 Then based on Tmerge you solve an ODE and evolve XYZ until merger.
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.doMotion)
 
 ## Checking Offset
-
+Finally, You have a location for where in the galaxy your system merged. It is in XYZ so project onto XY plane and check if it matches to the observed off set (with some uncertainty in that offset accounted for)
 [Code Documentation](https://astro-traj.github.io/api/astro_traj.system.html#astro_traj.system.System.check_success)
 
 
