@@ -42,15 +42,6 @@ This is done using galaxy(). In addition to creating a dictionary of galaxy prop
 
 Once, the galaxy and galaxy model is selected it is now time to sample over a large set of initial conditions of the system that you observed. These initial conditions include, the mass of pre supernova helium star, the kick velocity of the supernova, the pre supernova semi major axis, initial distance from center of galaxy. After creating these intiail conditions we evolve the system to see if a.) there is a merger within some reasonable time (<14 Giga years) and b.) it merged at the appropriate off-set (with some error) from the center of the galaxy. In the following sections, we dive into the code used to accomplish this.
 
-The progenitor code executes the following logic. First, initialize a galaxy with the certain properties. Currently, the galaxy model implemented is Hernquist [Code Documentation](https://astro-traj.github.io/api/astro_traj.galaxy.html#astro_traj.galaxy.Hernquist_NFW)
-
-```python
-gal=Hernquist_NFW(Galaxy['Mspiral'], Galaxy['Mbulge'], Galaxy['Mhalo'], Galaxy['R_eff'], h, rcut=100)
-samp=Sample(gal)
-```
-
-Sampling over a large set of initial conditions (Mass of pre supernova helium star, the kick velocity of the  supernova, pre supernova semi major axis, initial distance from center of galaxy), create a binary system and evolve the system in order to see if it results in a.) a merger within some reasonable time (<14 Giga years) and b.) the appropriate off-set from the center of the galaxy. In the following sections, we dive into the code used to accomplish this.
-
 # Technique
 ## Sampling
 First sampling over a number of parameters is done. Those parameters is the component mass and mass of the neutron star, the mass of the pre supernova helium star the mass of the galaxy the distance The section of the code that is reviewed in this section is as follows:
