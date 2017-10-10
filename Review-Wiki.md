@@ -19,6 +19,7 @@ Welcome to the astro-traj review wiki!
     - [Distance of Binary From Center](#distance-of-binary-from-center)
   - [Checking Offset](#checking-offset)
 - [Exploring Seemingly Optimal SN Kick Velocities](#exploring-seemingly-optimal-sn-kick-velocities)
+- [Backward Modeling](#backward-modeling)
 
 # Introduction
 
@@ -300,3 +301,5 @@ In addition, we check this toy sampling for a discrete set of realization of Mhs
             Mhe = 4.5
             Apre = 2.0
 ```
+
+# Backward Modeling
