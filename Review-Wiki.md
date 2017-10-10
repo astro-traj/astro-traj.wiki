@@ -303,3 +303,7 @@ In addition, we check this toy sampling for a discrete set of realization of Mhs
 ```
 
 # Backward Modeling
+
+Let us imagine we start with a binary that merges at the observed offset for a given
+
+can we recover Apre Mhe and Mns
