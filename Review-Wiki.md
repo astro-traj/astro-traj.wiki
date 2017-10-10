@@ -18,6 +18,7 @@ Welcome to the astro-traj review wiki!
     - [Time to Merger Peters 1964](#time-to-merger-peters-1964)
     - [Distance of Binary From Center](#distance-of-binary-from-center)
   - [Checking Offset](#checking-offset)
+- [System Flag](#system-flag)
 
 # Introduction
 
@@ -149,8 +150,6 @@ Utilizing equation and results from [Beniamini](https://arxiv.org/pdf/1510.03111
     Mhe_dist = samp.sample_Mhe(Mmin=Mns_dist, method=args.Mhe, size=Nsys, PDF=PDFMhe, ECSPDF=ECSPDFMhe, CCSPDF=CCSPDFMhe, irand=dumrand)
     # (Msun)
 ```
-
-
 
 ### Supernova Kick Velocity
 
