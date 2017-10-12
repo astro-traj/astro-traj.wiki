@@ -22,6 +22,9 @@ Welcome to the astro-traj review wiki!
 - [Exploring Seemingly Optimal SN Kick Velocities](#exploring-seemingly-optimal-sn-kick-velocities)
 - [Backward Modeling](#backward-modeling)
 
+_****Status: October 11 2017: 3:14 AM UTC****_
+_****Carl and Scotty sign off on the statements in the progenitor paper. We have looked through all of the scripts and ipython notebooks, and mathematica notebooks involved in making figures and tables and statements in the paper and have confirmed the results and methods. In addition, a line by line code review of the main code repository involved in producing the results that are used in the paper.****_
+
 # Introduction
 
 The scenario this code attempts to address is the following. Say you observed a binary system in a galaxy that was a certain off-set from the center of that galaxy. You also have information about the masses of the system you observed. What, if anything, can you say about some of the properties of the system, such as pre-supernova semi major axis, supernova kick, etc, that create that system.
