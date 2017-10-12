@@ -23,7 +23,7 @@ Welcome to the astro-traj review wiki!
 - [Backward Modeling](#backward-modeling)
 
 _****Status: October 11 2017: 3:14 AM UTC****_
-_****Carl and Scotty sign off on the statements in the progenitor paper. We have looked through all of the scripts and ipython notebooks, and mathematica notebooks involved in making figures and tables and statements in the paper and have confirmed the results and methods. In addition, a line by line code review of the main code repository involved in producing the results that are used in the paper.****_
+_****Carl and Scotty sign off on this code repository. A line by line code review was done to ensure that paper references were cross checked and added, that the sampling of initial conditions, forward modeling, checks of conservation of energy, and projections of the location of the system of the glaaxy onto the xy plane was done correctly. Please see below for more details on some aspects of the method and code that executes the method. In addition, please see the online docs page for an in depth exploration. [Online Docs](https://astro-traj.github.io/examples/index.html#)****_
 
 # Introduction
 
